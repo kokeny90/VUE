@@ -5,12 +5,11 @@ import { grititems } from '../composables/GridColumns'
 
 // Function to update a field (triggered by grid)
 export const total = computed(() => { 
-  console.log("Computed recalculated!") // ← this will fire on row change 
+  console.log("Computed recalculated!")
   return grititems.price.value * 2
+})
 
- })
-
-
-export function calcRowTotal(row: any) {
-  return row.price.value * 5
-}
+export const total2 = computed(() => { 
+  console.log("Computed grititems.make!")
+  return grititems.make + " New value"
+})

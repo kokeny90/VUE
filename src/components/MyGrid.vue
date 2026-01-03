@@ -13,27 +13,32 @@
 
 
 <script setup lang="ts">
-import {  ref } from 'vue'
+import {   ref } from 'vue'
 import { AgGridVue } from 'ag-grid-vue3'
-import { grititems } from '../composables/GridColumns';
+
 
 import type { ValueGetterParams, ValueSetterParams } from 'ag-grid-community'
 import {  total } from './gridlogic';
-import { Quantity } from './Quantity';
+import { grititems } from '../composables/GridColumns';
 
-const rowData = [ grititems ]
+
+
+const rowData = ref([ grititems ])
 
 const columnDefs = ref([
   { field: 'make' },
-  { field: 'model' },
+  { field: 'model ' },
   { 
     field: 'price',
     editable: true,
     valueGetter: (params: ValueGetterParams) => params.data.price.value,
-    valueSetter: (p: ValueSetterParams) => { 
-      p.data.price = new Quantity(Number(p.newValue)) 
-      return true 
+    valueSetter: (p: ValueSetterParams) => {
+       p.data.price.value = Number(p.newValue)
+        return true
     }
+
+
+    
 
   },
   { headerName: 'Total', 

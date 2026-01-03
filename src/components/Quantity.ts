@@ -1,19 +1,15 @@
+import { ref } from "vue"
+
 export class Quantity {
-  value: number
+  value = ref(0) 
+  unit= ref("")
 
-  constructor(value: number = 0) {
-    this.value = value
+  constructor(v: number, u = 'pcs') {
+    this.value.value = v
+    this.unit.value = u
   }
 
-  add(amount: number): Quantity {
-    return new Quantity(this.value + amount)
-  }
-
-  subtract(amount: number): Quantity {
-    return new Quantity(this.value - amount)
-  }
-
-  toString(): string {
-    return this.value.toString()
+  set(v: number) {
+    this.value.value = v
   }
 }
